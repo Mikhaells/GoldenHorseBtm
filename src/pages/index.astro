@@ -1,0 +1,289 @@
+---
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import {
+	activeSorted,
+	getActiveCollection,
+	getCollectionEntries,
+	getSiteSettingsData,
+	type CtaData,
+	type GalleryData,
+	type HeroData,
+	type ServiceData,
+	type TestimonialData,
+} from "../lib/content";
+import { formatServicePrice, initialOf, stripLeadingSymbols, waLink } from "../lib/format";
+
+const { settings } = await getSiteSettingsData();
+const [heroResult, servicesResult, galleriesResult, testimonialsResult, ctaResult] = await Promise.all([
+	getActiveCollection<HeroData>("hero_sections"),
+	getActiveCollection<ServiceData>("services"),
+	getCollectionEntries<GalleryData>("galleries", { limit: 100 }),
+	getActiveCollection<TestimonialData>("testimonials"),
+	getActiveCollection<CtaData>("cta_sections"),
+]);
+
+for (const result of [heroResult, servicesResult, galleriesResult, testimonialsResult, ctaResult]) {
+	if (Astro.cache?.enabled && result.cacheHint) Astro.cache.set(result.cacheHint as never);
+}
+
+const companyName = settings.company_name;
+const whatsapp = settings.whatsapp;
+
+const hero = heroResult.entries[0]?.data ?? null;
+const heroTitle = hero?.title || "Rasakan Pengalaman Berkuda yang Tak Terlupakan";
+const heroDescription = hero?.description ?? "";
+const heroImage = hero?.image || "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=1920";
+const heroImageAlt = hero?.title || "Berkuda di tepi pantai Batam";
+const heroBadge = hero?.badge ? stripLeadingSymbols(hero.badge) : "";
+
+const services = servicesResult.entries.slice(0, 3);
+const galleries = activeSorted(galleriesResult.entries).slice(0, 3);
+const testimonials = testimonialsResult.entries.slice(0, 3);
+
+const ctaEntry = ctaResult.entries[0]?.data;
+const waBookingLink = waLink(whatsapp, `Halo ${companyName}, saya ingin booking.`);
+const cta = {
+	title: ctaEntry?.title || "Siap Merasakan Pengalaman Berkuda?",
+	description: ctaEntry?.description || "Hubungi kami sekarang untuk reservasi atau informasi lebih lanjut",
+	buttonText: stripLeadingSymbols(ctaEntry?.button_text) || "Chat WhatsApp",
+	buttonUrl: waBookingLink,
+};
+
+const pageTitle = `${companyName} - ${settings.company_tagline}`;
+const pageDescription =
+	settings.company_description ||
+	"Golden Horse Batam adalah sekolah berkuda pertama di kawasan Batam yang menawarkan pengalaman berkuda bagi berbagai kalangan.";
+---
+
+<Base title={pageTitle} description={pageDescription}>
+	<section class="relative min-h-screen flex items-center bg-gradient-to-br from-gray-900 via-gray-800 to-amber-900">
+		<div class="absolute inset-0 bg-black/40"></div>
+		<div class="absolute inset-0">
+			<Image
+				image={heroImage}
+				alt={heroImageAlt}
+				width={1920}
+				height={1080}
+				priority
+				class="w-full h-full object-cover opacity-40"
+			/>
+		</div>
+
+		<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+			<div class="max-w-3xl">
+				{
+					heroBadge && (
+						<span class="inline-block bg-amber-500/20 text-amber-300 px-4 py-2 rounded-full text-sm font-medium mb-6">
+							{heroBadge}
+						</span>
+					)
+				}
+				<h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-6 leading-tight text-balance">
+					{heroTitle}
+				</h1>
+				<p class="text-xl text-gray-300 mb-8 text-pretty">
+					{heroDescription}
+				</p>
+				<div class="flex flex-col sm:flex-row gap-4">
+					{
+						hero?.primary_button_url && (
+							<a
+								href={hero.primary_button_url}
+								target="_blank"
+								rel="noopener"
+								class="bg-amber-500 text-gray-950 px-8 py-4 rounded-full font-semibold text-lg hover:bg-amber-400 transition text-center"
+							>
+								{hero.primary_button_text || "Booking Sekarang"}
+							</a>
+						)
+					}
+					{
+						hero?.secondary_button_url && (
+							<a
+								href={hero.secondary_button_url}
+								class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-gray-900 transition text-center"
+							>
+								{hero.secondary_button_text || "Lihat Layanan"}
+							</a>
+						)
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{
+		services.length > 0 && (
+			<section class="py-20 bg-gray-50 dark:bg-gray-800">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="text-center mb-16">
+						<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+							{settings.home_services_title}
+						</h2>
+						<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty">{settings.home_services_subtitle}</p>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+						{services.map((entry) => {
+							const service = entry.data;
+							const numericPrice = Number(service.price ?? 0);
+							return (
+								<div class="bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-8 hover:shadow-xl transition flex flex-col">
+									<h3 class="font-display text-xl font-bold text-gray-900 dark:text-white mb-3">{service.name}</h3>
+									<p class="text-gray-600 dark:text-gray-300 mb-6 flex-1">{service.description}</p>
+									<div class="flex items-center justify-between gap-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+										<div>
+											<span class="text-2xl font-bold text-amber-700 dark:text-amber-400">
+												{formatServicePrice(service.price, service.price_note)}
+											</span>
+											{!numericPrice && (
+												<p class="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Hubungi untuk penawaran</p>
+											)}
+										</div>
+										<a
+											href={waLink(whatsapp, `Halo ${companyName}, saya ingin booking ${service.name}.`)}
+											target="_blank"
+											rel="noopener"
+											class="bg-amber-500 text-gray-950 px-4 py-2 rounded-full text-sm font-semibold hover:bg-amber-400 transition"
+										>
+											Booking
+										</a>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+
+					<div class="text-center mt-12">
+						<a
+							href="/services"
+							class="inline-block bg-gray-900 text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition"
+						>
+							Lihat Semua Layanan →
+						</a>
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	{
+		galleries.length > 0 && (
+			<section class="py-20 bg-white dark:bg-gray-900">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="text-center mb-16">
+						<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+							{settings.home_gallery_title}
+						</h2>
+						<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty">{settings.home_gallery_subtitle}</p>
+					</div>
+
+					<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+						{galleries.map((entry) => (
+							<div class="aspect-square rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700">
+								<Image
+									image={entry.data.image}
+									alt={entry.data.title}
+									width={600}
+									height={600}
+									loading="lazy"
+									decoding="async"
+									class="w-full h-full object-cover img-zoom"
+								/>
+							</div>
+						))}
+					</div>
+
+					<div class="text-center mt-12">
+						<a
+							href="/gallery"
+							class="inline-block bg-gray-900 text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800 transition"
+						>
+							Lihat Galeri Lengkap →
+						</a>
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	{
+		testimonials.length > 0 && (
+			<section class="py-20 bg-gray-50 dark:bg-gray-800">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="text-center mb-16">
+						<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+							{settings.home_testimonial_title}
+						</h2>
+						<p class="text-xl text-gray-600 dark:text-gray-400 text-pretty">{settings.home_testimonial_subtitle}</p>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+						{testimonials.map((entry) => {
+							const testimonial = entry.data;
+							const rating = Math.max(0, Math.min(5, Number(testimonial.rating ?? 0)));
+							return (
+								<div class="bg-white dark:bg-gray-900 rounded-2xl p-8 shadow-lg dark:shadow-black/30">
+									<div class="flex items-center mb-4">
+										<span class="sr-only">Rating {rating} dari 5</span>
+										<div class="flex text-amber-600 dark:text-amber-400" aria-hidden="true">
+											{"★".repeat(rating)}
+										</div>
+									</div>
+									<p class="text-gray-700 dark:text-gray-300 mb-6">"{testimonial.content}"</p>
+									<div class="flex items-center">
+										<div
+											class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-gray-950 font-bold"
+											aria-hidden="true"
+										>
+											{initialOf(testimonial.visitor_name)}
+										</div>
+										<div class="ml-3">
+											<p class="text-gray-900 dark:text-white font-medium">{testimonial.visitor_name}</p>
+										</div>
+									</div>
+								</div>
+							);
+						})}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="py-20 bg-amber-500">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h2 class="font-display text-4xl font-bold text-gray-950 mb-6 text-balance">{cta.title}</h2>
+			<p class="text-xl text-amber-950 mb-8 max-w-2xl mx-auto text-pretty">
+				{cta.description}
+			</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center">
+				<a
+					href={cta.buttonUrl}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center justify-center gap-2 bg-gray-950 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition"
+				>
+					<WhatsAppIcon class="w-5 h-5" />
+					{cta.buttonText}
+				</a>
+				<a
+					href="/contact"
+					class="inline-flex items-center justify-center gap-2 border-2 border-gray-950 text-gray-950 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-950 hover:text-white transition"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+						/>
+					</svg>
+					Formulir Kontak
+				</a>
+			</div>
+		</div>
+	</section>
+</Base>

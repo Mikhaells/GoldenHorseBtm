@@ -1,83 +1,16 @@
-# ==========================================
-# Dependency & Package Manager
-# ==========================================
-/vendor
-/node_modules
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+node_modules
+dist
+.astro
+.emdash/migrations.json
+uploads
+data.db
+data.db-*
+.wrangler
+.cloudflare
 
-# ==========================================
-# Environment & Secrets
-# ==========================================
+# Environment / Wrangler secrets
 .env
 .env.*
 !.env.example
-/auth.json
-
-# ==========================================
-# Build & Generated Files
-# ==========================================
-/public/build
-/public/hot
-/public/storage
-/public/fonts-manifest.dev.json
-/bootstrap/cache/*
-!/bootstrap/cache/.gitignore
-
-# ==========================================
-# Storage & Logs
-# ==========================================
-*.log
-/storage/*.key
-/storage/pail
-
-# ==========================================
-# Database
-# ==========================================
-/database/*.sqlite
-/database/*.sqlite-journal
-/database/*.sqlite-shm
-/database/*.sqlite-wal
-
-# ==========================================
-# Testing & Code Quality
-# ==========================================
-.phpunit.result.cache
-/.phpunit.cache
-/coverage
-/.php-cs-fixer.cache
-
-# ==========================================
-# IDE, Editor & Tooling
-# ==========================================
-/.codex
-/.cursor/
-/.fleet
-/.idea
-/.nova
-/.phpactor.json
-/.vscode
-/.zed
-_ide_helper.php
-_ide_helper_models.php
-
-# ==========================================
-# Operating System
-# ==========================================
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Icon?
-Thumbs.db
-Desktop.ini
-
-# ==========================================
-# Misc
-# ==========================================
-Homestead.json
-Homestead.yaml
+.dev.vars
+.dev.vars.*

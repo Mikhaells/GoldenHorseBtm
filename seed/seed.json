@@ -1,0 +1,631 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Golden Horse Batam",
+		"description": "Sekolah berkuda pertama di Batam - situs web dan CMS",
+		"author": "Golden Horse Batam"
+	},
+	"settings": {
+		"title": "Golden Horse Batam",
+		"tagline": "Sekolah Berkuda Pertama di Batam"
+	},
+	"collections": [
+		{
+			"slug": "site_settings",
+			"label": "Pengaturan Situs",
+			"labelSingular": "Pengaturan Situs",
+			"supports": ["revisions"],
+			"fields": [
+				{ "slug": "company_name", "label": "Nama Perusahaan", "type": "string", "required": true, "searchable": true },
+				{ "slug": "company_tagline", "label": "Tagline", "type": "string" },
+				{ "slug": "company_description", "label": "Deskripsi Singkat (Footer)", "type": "text" },
+				{ "slug": "company_about", "label": "Tentang Perusahaan", "type": "text" },
+				{ "slug": "company_experience", "label": "Angka Pengalaman", "type": "string" },
+				{ "slug": "address", "label": "Alamat", "type": "text" },
+				{ "slug": "phone", "label": "Telepon", "type": "string" },
+				{ "slug": "whatsapp", "label": "Nomor WhatsApp (62...)", "type": "string", "required": true },
+				{ "slug": "email", "label": "Email", "type": "string" },
+				{ "slug": "operating_hours", "label": "Jam Operasional", "type": "string" },
+				{ "slug": "instagram", "label": "URL Instagram", "type": "string" },
+				{ "slug": "instagram_handle", "label": "Username Instagram", "type": "string" },
+				{ "slug": "vision", "label": "Visi", "type": "text" },
+				{ "slug": "mission_1", "label": "Misi 1", "type": "string" },
+				{ "slug": "mission_2", "label": "Misi 2", "type": "string" },
+				{ "slug": "mission_3", "label": "Misi 3", "type": "string" },
+				{ "slug": "mission_4", "label": "Misi 4", "type": "string" },
+				{ "slug": "home_services_title", "label": "Judul Layanan (Beranda)", "type": "string" },
+				{ "slug": "home_services_subtitle", "label": "Subjudul Layanan (Beranda)", "type": "string" },
+				{ "slug": "home_gallery_title", "label": "Judul Galeri (Beranda)", "type": "string" },
+				{ "slug": "home_gallery_subtitle", "label": "Subjudul Galeri (Beranda)", "type": "string" },
+				{ "slug": "home_testimonial_title", "label": "Judul Testimoni (Beranda)", "type": "string" },
+				{ "slug": "home_testimonial_subtitle", "label": "Subjudul Testimoni (Beranda)", "type": "string" },
+				{ "slug": "about_facilities_title", "label": "Judul Fasilitas (Tentang)", "type": "string" },
+				{ "slug": "about_facilities_subtitle", "label": "Subjudul Fasilitas (Tentang)", "type": "string" },
+				{ "slug": "about_tips_title", "label": "Judul Tips (Tentang)", "type": "string" },
+				{ "slug": "about_tips_subtitle", "label": "Subjudul Tips (Tentang)", "type": "string" },
+				{ "slug": "services_title", "label": "Judul Halaman Layanan", "type": "string" },
+				{ "slug": "services_subtitle", "label": "Subjudul Halaman Layanan", "type": "string" },
+				{ "slug": "services_facilities_title", "label": "Judul Fasilitas Termasuk", "type": "string" },
+				{ "slug": "services_facilities_subtitle", "label": "Subjudul Fasilitas Termasuk", "type": "string" },
+				{ "slug": "gallery_title", "label": "Judul Halaman Galeri", "type": "string" },
+				{ "slug": "gallery_subtitle", "label": "Subjudul Halaman Galeri", "type": "string" },
+				{ "slug": "gallery_instagram_title", "label": "Judul Instagram", "type": "string" },
+				{ "slug": "gallery_instagram_subtitle", "label": "Subjudul Instagram", "type": "string" },
+				{ "slug": "contact_title", "label": "Judul Halaman Kontak", "type": "string" },
+				{ "slug": "contact_subtitle", "label": "Subjudul Halaman Kontak", "type": "string" },
+				{ "slug": "contact_success_message", "label": "Pesan Sukses Kontak", "type": "string" }
+			]
+		},
+		{
+			"slug": "hero_sections",
+			"label": "Hero Section",
+			"labelSingular": "Hero",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "badge", "label": "Badge", "type": "string" },
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text" },
+				{ "slug": "image", "label": "Gambar Latar", "type": "image" },
+				{ "slug": "primary_button_text", "label": "Teks Tombol Utama", "type": "string" },
+				{ "slug": "primary_button_url", "label": "URL Tombol Utama", "type": "string" },
+				{ "slug": "secondary_button_text", "label": "Teks Tombol Sekunder", "type": "string" },
+				{ "slug": "secondary_button_url", "label": "URL Tombol Sekunder", "type": "string" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" }
+			]
+		},
+		{
+			"slug": "services",
+			"label": "Layanan",
+			"labelSingular": "Layanan",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "name", "label": "Nama Layanan", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text", "required": true, "searchable": true },
+				{ "slug": "price", "label": "Harga (angka, 0 = hubungi kami)", "type": "integer" },
+				{ "slug": "price_note", "label": "Keterangan Harga", "type": "string" },
+				{ "slug": "icon", "label": "Ikon", "type": "string" },
+				{ "slug": "image", "label": "Gambar", "type": "image" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" }
+			]
+		},
+		{
+			"slug": "galleries",
+			"label": "Galeri",
+			"labelSingular": "Galeri",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "image", "label": "Gambar", "type": "image", "required": true },
+				{ "slug": "category", "label": "Kategori", "type": "string" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" }
+			]
+		},
+		{
+			"slug": "testimonials",
+			"label": "Testimoni",
+			"labelSingular": "Testimoni",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "visitor_name", "label": "Nama Pengunjung", "type": "string", "required": true, "searchable": true },
+				{ "slug": "content", "label": "Isi Testimoni", "type": "text", "required": true, "searchable": true },
+				{ "slug": "rating", "label": "Rating (1-5)", "type": "integer" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" }
+			]
+		},
+		{
+			"slug": "facilities",
+			"label": "Fasilitas",
+			"labelSingular": "Fasilitas",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text", "required": true },
+				{ "slug": "icon", "label": "Ikon (emoji)", "type": "string" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" }
+			]
+		},
+		{
+			"slug": "tips",
+			"label": "Tips",
+			"labelSingular": "Tips",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text", "required": true },
+				{ "slug": "icon", "label": "Ikon (emoji)", "type": "string" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" }
+			]
+		},
+		{
+			"slug": "features",
+			"label": "Keunggulan",
+			"labelSingular": "Keunggulan",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text", "required": true },
+				{ "slug": "icon", "label": "Ikon (emoji)", "type": "string" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" }
+			]
+		},
+		{
+			"slug": "cta_sections",
+			"label": "CTA Section",
+			"labelSingular": "CTA",
+			"supports": ["drafts", "revisions", "preview"],
+			"fields": [
+				{ "slug": "title", "label": "Judul", "type": "string", "required": true, "searchable": true },
+				{ "slug": "description", "label": "Deskripsi", "type": "text" },
+				{ "slug": "button_text", "label": "Teks Tombol", "type": "string" },
+				{ "slug": "button_url", "label": "URL Tombol", "type": "string" },
+				{ "slug": "bg_color", "label": "Warna Latar", "type": "string" },
+				{ "slug": "sort_order", "label": "Urutan", "type": "integer" },
+				{ "slug": "is_active", "label": "Aktif", "type": "boolean" }
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Navigasi Utama",
+			"items": [
+				{ "type": "custom", "label": "Beranda", "url": "/" },
+				{ "type": "custom", "label": "Tentang", "url": "/about" },
+				{ "type": "custom", "label": "Layanan", "url": "/services" },
+				{ "type": "custom", "label": "Galeri", "url": "/gallery" },
+				{ "type": "custom", "label": "Kontak", "url": "/contact" }
+			]
+		}
+	],
+	"content": {
+		"site_settings": [
+			{
+				"id": "site-settings",
+				"slug": "default",
+				"status": "published",
+				"data": {
+					"company_name": "Golden Horse Batam",
+					"company_tagline": "Sekolah Berkuda Pertama di Batam",
+					"company_description": "Golden Horse Batam adalah sekolah berkuda (equestrian club) pertama di kawasan Batam yang menawarkan pengalaman berkuda bagi berbagai kalangan, mulai dari anak-anak hingga dewasa, pemula hingga profesional.",
+					"company_about": "Golden Horse Batam adalah sekolah berkuda (equestrian club) pertama di kawasan Batam yang menawarkan pengalaman berkuda bagi berbagai kalangan, mulai dari anak-anak hingga dewasa, pemula hingga profesional. Berlokasi di Next Level - Golden City, Bengkong, Batam, kami berada di kawasan wisata terpadu yang memiliki berbagai atraksi menarik lainnya. Dengan instruktur profesional yang berpengalaman, kami siap memberikan pelatihan berkuda yang aman dan menyenangkan untuk semua tingkatan kemampuan.",
+					"company_experience": "5+",
+					"address": "Next Level - Golden City, Kecamatan Bengkong, Kota Batam, Kepulauan Riau",
+					"phone": "+62 853 6428 6984",
+					"whatsapp": "6285364286984",
+					"email": "",
+					"operating_hours": "09.00 - 18.00 WIB",
+					"instagram": "https://www.instagram.com/goldenhorsebtm/",
+					"instagram_handle": "@goldenhorsebtm",
+					"vision": "Menjadi pusat equestrian terkemuka di Kepulauan Riau yang memberikan pengalaman berkuda terbaik dan membangun komunitas pecinta kuda yang solid.",
+					"mission_1": "Menyediakan fasilitas berkuda berkualitas tinggi",
+					"mission_2": "Memberikan instruksi profesional untuk semua usia",
+					"mission_3": "Mengembangkan wisata edukasi berkuda di Batam",
+					"mission_4": "Membina hubungan jangka panjang dengan pengunjung",
+					"home_services_title": "Layanan Kami",
+					"home_services_subtitle": "Pilih paket yang sesuai dengan kebutuhan Anda",
+					"home_gallery_title": "Galeri Kami",
+					"home_gallery_subtitle": "Momen-momen indah bersama Golden Horse",
+					"home_testimonial_title": "Apa Kata Mereka?",
+					"home_testimonial_subtitle": "Testimoni dari pengunjung yang puas",
+					"about_facilities_title": "Fasilitas Kami",
+					"about_facilities_subtitle": "Fasilitas lengkap untuk pengalaman berkuda terbaik",
+					"about_tips_title": "Tips untuk Pemula",
+					"about_tips_subtitle": "Persiapan sebelum berkuda",
+					"services_title": "Layanan Kami",
+					"services_subtitle": "Pilih paket yang sesuai dengan kebutuhan Anda",
+					"services_facilities_title": "Fasilitas Termasuk",
+					"services_facilities_subtitle": "Semua layanan kami sudah termasuk:",
+					"gallery_title": "Galeri Kami",
+					"gallery_subtitle": "Momen-momen indah bersama Golden Horse",
+					"gallery_instagram_title": "Follow Instagram Kami",
+					"gallery_instagram_subtitle": "Dapatkan update foto dan video terbaru",
+					"contact_title": "Hubungi Kami",
+					"contact_subtitle": "Kami siap membantu Anda",
+					"contact_success_message": "Pesan berhasil dikirim!"
+				}
+			}
+		],
+		"hero_sections": [
+			{
+				"id": "hero-main",
+				"slug": "hero-utama",
+				"status": "published",
+				"data": {
+					"badge": "🐴 Sekolah Berkuda Pertama di Batam",
+					"title": "Rasakan Pengalaman Berkuda yang Tak Terlupakan",
+					"description": "Dari anak-anak hingga dewasa, pemula hingga profesional. Temukan keindahan berkuda di tepi pantai Batam bersama Golden Horse.",
+					"image": {
+						"$media": {
+							"file": "media/hero/hero-berkuda.jpg",
+							"alt": "Berkuda di tepi pantai Batam",
+							"filename": "hero-berkuda.jpg"
+						}
+					},
+					"primary_button_text": "Booking Sekarang",
+					"primary_button_url": "https://wa.me/6285364286984",
+					"secondary_button_text": "Lihat Layanan",
+					"secondary_button_url": "/services",
+					"is_active": true,
+					"sort_order": 1
+				}
+			}
+		],
+		"services": [
+			{
+				"id": "service-wisata-berkuda",
+				"slug": "wisata-berkuda",
+				"status": "published",
+				"data": {
+					"name": "Wisata Berkuda",
+					"description": "Nikmati pengalaman berkuda 2 putaran di area pantai yang instagramable. Cocok untuk wisatawan dan masyarakat Batam. Ditemani oleh instruktur profesional yang siap membantu Anda.",
+					"price": 100000,
+					"price_note": "",
+					"icon": "",
+					"is_active": true,
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "service-sekolah-anak",
+				"slug": "sekolah-anak",
+				"status": "published",
+				"data": {
+					"name": "Sekolah Anak",
+					"description": "Program khusus anak-anak dengan 4 kali pertemuan per bulan. Cocok untuk anak-anak yang ingin belajar berkuda lebih intensif. Dilengkapi dengan instruktur khusus anak yang sabar dan berpengalaman.",
+					"price": 500000,
+					"price_note": "per bulan",
+					"icon": "",
+					"is_active": true,
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "service-sesi-fotografi",
+				"slug": "sesi-fotografi",
+				"status": "published",
+				"data": {
+					"name": "Sesi Fotografi",
+					"description": "Abadikan momen berkuda dengan latar pemandangan yang instagramable. Cocok untuk pre-wedding, konten kreator, atau sekadar mengabadikan momen berharga Anda.",
+					"price": 0,
+					"price_note": "Variatif",
+					"icon": "",
+					"is_active": true,
+					"sort_order": 3
+				}
+			}
+		],
+		"galleries": [
+			{
+				"id": "gallery-guru-berkuda",
+				"slug": "guru-berkuda",
+				"status": "published",
+				"data": {
+					"title": "GURU BERKUDA",
+					"image": {
+						"$media": {
+							"file": "media/galleries/01M7AWVJ3ZZ7AMYS2J3GEDJ6NH.jpg",
+							"alt": "GURU BERKUDA"
+						}
+					},
+					"category": "general",
+					"sort_order": 1
+				}
+			},
+			{
+				"id": "gallery-berlatih-kuda",
+				"slug": "berlatih-kuda",
+				"status": "published",
+				"data": {
+					"title": "Berlatih Kuda",
+					"image": {
+						"$media": {
+							"file": "media/galleries/01M7AX5YVA56KBTRWCDAH5N0WF.jpg",
+							"alt": "Berlatih Kuda"
+						}
+					},
+					"category": "general",
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "gallery-foto-berkuda-1",
+				"slug": "foto-berkuda-1",
+				"status": "published",
+				"data": {
+					"title": "Foto Berkuda",
+					"image": {
+						"$media": {
+							"file": "media/galleries/01M7AX6GB8TA9FBMPYFXD1TSJS.jpg",
+							"alt": "Foto Berkuda"
+						}
+					},
+					"category": "general",
+					"sort_order": 3
+				}
+			},
+			{
+				"id": "gallery-foto-berkuda-2",
+				"slug": "foto-berkuda-2",
+				"status": "published",
+				"data": {
+					"title": "Foto Berkuda",
+					"image": {
+						"$media": {
+							"file": "media/galleries/01M7AX6TP36B658YT8FF0YC1AH.jpg",
+							"alt": "Foto Berkuda"
+						}
+					},
+					"category": "general",
+					"sort_order": 4
+				}
+			},
+			{
+				"id": "gallery-keliling-berkuda",
+				"slug": "keliling-berkuda",
+				"status": "published",
+				"data": {
+					"title": "Keliling Berkuda",
+					"image": {
+						"$media": {
+							"file": "media/galleries/01M7AX76JEX6CKCR3SHBZDZF5M.jpg",
+							"alt": "Keliling Berkuda"
+						}
+					},
+					"category": "general",
+					"sort_order": 5
+				}
+			}
+		],
+		"testimonials": [
+			{
+				"id": "testimonial-rina-sari",
+				"slug": "rina-sari",
+				"status": "published",
+				"data": {
+					"visitor_name": "Rina Sari",
+					"content": "Pengalaman yang luar biasa! Anak-anak sangat senang bisa belajar berkuda dengan instruktur yang ramah dan sabar. Pasti akan kembali lagi.",
+					"rating": 5,
+					"is_active": true,
+					"sort_order": 5
+				}
+			},
+			{
+				"id": "testimonial-ahmad-fauzi",
+				"slug": "ahmad-fauzi",
+				"status": "published",
+				"data": {
+					"visitor_name": "Ahmad Fauzi",
+					"content": "Tempat yang sempurna untuk foto pre-wedding! Pemandangannya indah dan kuda-kudanya terawat dengan baik. Hasil fotonya luar biasa.",
+					"rating": 5,
+					"is_active": true,
+					"sort_order": 4
+				}
+			},
+			{
+				"id": "testimonial-maya-putri",
+				"slug": "maya-putri",
+				"status": "published",
+				"data": {
+					"visitor_name": "Maya Putri",
+					"content": "Sebagai pemula, saya merasa sangat aman dan nyaman. Instruktur menjelaskan semuanya dengan jelas dan detail. Sangat recommended!",
+					"rating": 5,
+					"is_active": true,
+					"sort_order": 3
+				}
+			},
+			{
+				"id": "testimonial-budi-santoso",
+				"slug": "budi-santoso",
+				"status": "published",
+				"data": {
+					"visitor_name": "Budi Santoso",
+					"content": "Anak saya sangat antusias mengikuti program sekolah berkuda. Instruktur yang sabar dan fasilitas yang memadai membuat kami puas.",
+					"rating": 5,
+					"is_active": true,
+					"sort_order": 2
+				}
+			},
+			{
+				"id": "testimonial-sarah-johnson",
+				"slug": "sarah-johnson",
+				"status": "published",
+				"data": {
+					"visitor_name": "Sarah Johnson",
+					"content": "Amazing experience! The instructors were very professional and patient. The beach scenery is breathtaking. Highly recommend for tourists!",
+					"rating": 5,
+					"is_active": true,
+					"sort_order": 1
+				}
+			}
+		],
+		"facilities": [
+			{
+				"id": "facility-instruktur-profesional",
+				"slug": "instruktur-profesional",
+				"status": "published",
+				"data": {
+					"title": "Instruktur Profesional",
+					"description": "Pelatih berpengalaman yang ramah dan sabar",
+					"icon": "👨‍🏫",
+					"sort_order": 1,
+					"is_active": true
+				}
+			},
+			{
+				"id": "facility-kuda-terawat",
+				"slug": "kuda-terawat",
+				"status": "published",
+				"data": {
+					"title": "Kuda Terawat",
+					"description": "Kuda-kuda dalam kondisi sehat dan terawat",
+					"icon": "🏇",
+					"sort_order": 2,
+					"is_active": true
+				}
+			},
+			{
+				"id": "facility-area-terbuka",
+				"slug": "area-terbuka",
+				"status": "published",
+				"data": {
+					"title": "Area Terbuka",
+					"description": "Area luas dengan pemandangan alam",
+					"icon": "🏖️",
+					"sort_order": 3,
+					"is_active": true
+				}
+			},
+			{
+				"id": "facility-lokasi-strategis",
+				"slug": "lokasi-strategis",
+				"status": "published",
+				"data": {
+					"title": "Lokasi Strategis",
+					"description": "Di kawasan wisata Golden City",
+					"icon": "📍",
+					"sort_order": 4,
+					"is_active": true
+				}
+			}
+		],
+		"tips": [
+			{
+				"id": "tip-pakaian-yang-tepat",
+				"slug": "pakaian-yang-tepat",
+				"status": "published",
+				"data": {
+					"title": "Pakaian yang Tepat",
+					"description": "Gunakan celana panjang yang elastis dan nyaman untuk bergerak bebas",
+					"icon": "👕",
+					"sort_order": 1,
+					"is_active": true
+				}
+			},
+			{
+				"id": "tip-pemanasan",
+				"slug": "pemanasan",
+				"status": "published",
+				"data": {
+					"title": "Pemanasan",
+					"description": "Biasanya akan dilatih menggunakan \"kuda besi\" terlebih dahulu untuk latihan keseimbangan",
+					"icon": "🔥",
+					"sort_order": 2,
+					"is_active": true
+				}
+			},
+			{
+				"id": "tip-posisi-tubuh",
+				"slug": "posisi-tubuh",
+				"status": "published",
+				"data": {
+					"title": "Posisi Tubuh",
+					"description": "Jaga punggung tetap tegak, bahu rileks, dan pandangan ke depan",
+					"icon": "🧍",
+					"sort_order": 3,
+					"is_active": true
+				}
+			},
+			{
+				"id": "tip-pendampingan",
+				"slug": "pendampingan",
+				"status": "published",
+				"data": {
+					"title": "Pendampingan",
+					"description": "Akan ada instruktur dan pendamping yang memandu selama sesi",
+					"icon": "👥",
+					"sort_order": 4,
+					"is_active": true
+				}
+			}
+		],
+		"features": [
+			{
+				"id": "feature-pelopor-di-batam",
+				"slug": "pelopor-di-batam",
+				"status": "published",
+				"data": {
+					"title": "Pelopor di Batam",
+					"description": "Sekolah berkuda pertama di kawasan Kepulauan Riau dengan pengalaman bertahun-tahun",
+					"icon": "🏆",
+					"sort_order": 1,
+					"is_active": true
+				}
+			},
+			{
+				"id": "feature-instruktur-profesional",
+				"slug": "instruktur-profesional",
+				"status": "published",
+				"data": {
+					"title": "Instruktur Profesional",
+					"description": "Didampingi oleh pelatih berpengalaman yang ramah dan sabar untuk semua tingkatan",
+					"icon": "👨‍🏫",
+					"sort_order": 2,
+					"is_active": true
+				}
+			},
+			{
+				"id": "feature-lokasi-premium",
+				"slug": "lokasi-premium",
+				"status": "published",
+				"data": {
+					"title": "Lokasi Premium",
+					"description": "Berkuda di tepi pantai dengan pemandangan eksotis di kawasan wisata Golden City",
+					"icon": "🌊",
+					"sort_order": 3,
+					"is_active": true
+				}
+			}
+		],
+		"cta_sections": [
+			{
+				"id": "cta-home",
+				"slug": "cta-beranda",
+				"status": "published",
+				"data": {
+					"title": "Siap Merasakan Pengalaman Berkuda?",
+					"description": "Hubungi kami sekarang untuk reservasi atau informasi lebih lanjut",
+					"button_text": "💬 Chat WhatsApp",
+					"button_url": "https://wa.me/6285364286984",
+					"bg_color": "amber",
+					"sort_order": 1,
+					"is_active": true
+				}
+			},
+			{
+				"id": "cta-about",
+				"slug": "cta-tentang",
+				"status": "published",
+				"data": {
+					"title": "Siap Bergabung?",
+					"description": "Jadilah bagian dari komunitas pecinta kuda di Batam",
+					"button_text": "💬 Hubungi Kami Sekarang",
+					"button_url": "https://wa.me/6285364286984",
+					"bg_color": "amber",
+					"sort_order": 2,
+					"is_active": true
+				}
+			},
+			{
+				"id": "cta-services",
+				"slug": "cta-layanan",
+				"status": "published",
+				"data": {
+					"title": "Masih Punya Pertanyaan?",
+					"description": "Hubungi kami langsung untuk informasi lebih lanjut",
+					"button_text": "💬 Chat WhatsApp Kami",
+					"button_url": "https://wa.me/6285364286984",
+					"bg_color": "amber",
+					"sort_order": 3,
+					"is_active": true
+				}
+			}
+		]
+	}
+}

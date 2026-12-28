@@ -1,0 +1,119 @@
+---
+import "../styles/app.css";
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { getSiteSettingsData, type MenuItem } from "../lib/content";
+
+interface Props {
+	title?: string;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+}
+
+const { title, description, image, canonical } = Astro.props;
+
+const [siteSettingsResult, menuResult, localSettingsResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+	getSiteSettingsData(),
+]);
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(siteSettingsResult.cacheHint);
+	Astro.cache.set(menuResult.cacheHint);
+	if (localSettingsResult.cacheHint) Astro.cache.set(localSettingsResult.cacheHint);
+}
+
+const { settings } = localSettingsResult;
+const emdashSettings = siteSettingsResult.data;
+const siteName = emdashSettings?.title || settings.company_name;
+const siteLogo = emdashSettings?.logo?.url || null;
+
+const fullTitle = title || `${settings.company_name} - ${settings.company_tagline}`;
+const pageDescription = description || settings.company_description;
+const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.url.origin).toString();
+
+const rawMenu = menuResult.data as
+	| { items?: Array<{ label?: string; url?: string | null; target?: string | null }> }
+	| null
+	| undefined;
+const menuItems: MenuItem[] = (rawMenu?.items ?? [])
+	.map((item) => ({
+		label: item.label || "",
+		url: item.url || "",
+		target: item.target ?? null,
+	}))
+	.filter((item) => item.label && item.url);
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: fullTitle,
+	description: pageDescription,
+	canonical: canonicalUrl,
+	image,
+	siteName,
+});
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+		<link rel="shortcut icon" href="/favicon.ico?v=2" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<meta name="theme-color" content="#111827" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<script is:inline>
+			(function () {
+				try {
+					var s = localStorage.getItem("goldenhorse-theme");
+					var d =
+						s === "dark" || s === "light"
+							? s === "dark"
+							: window.matchMedia("(prefers-color-scheme: dark)").matches;
+					if (d) document.documentElement.classList.add("dark");
+				} catch (e) {}
+			})();
+		</script>
+		<link rel="preconnect" href="https://fonts.bunny.net" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|playfair-display:700&display=swap"
+		/>
+	</head>
+	<body class="font-sans antialiased bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+		<EmDashBodyStart page={pageCtx} />
+		<Navbar
+			companyName={settings.company_name}
+			whatsapp={settings.whatsapp}
+			logoUrl={siteLogo}
+			items={menuItems}
+			activePath={Astro.url.pathname}
+		/>
+
+		<main>
+			<slot />
+		</main>
+
+		<Footer settings={settings} logoUrl={siteLogo} />
+		<WhatsAppButton whatsapp={settings.whatsapp} companyName={settings.company_name} />
+		<EmDashBodyEnd page={pageCtx} />
+		<script>
+			import "../scripts/app.js";
+		</script>
+	</body>
+</html>

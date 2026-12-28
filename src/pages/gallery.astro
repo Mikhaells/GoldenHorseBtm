@@ -1,0 +1,111 @@
+---
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import InstagramIcon from "../components/InstagramIcon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import {
+	activeSorted,
+	getCollectionEntries,
+	getSiteSettingsData,
+	type GalleryData,
+} from "../lib/content";
+import { waLink } from "../lib/format";
+
+const { settings } = await getSiteSettingsData();
+const { entries, cacheHint } = await getCollectionEntries<GalleryData>("galleries", { limit: 100 });
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint as never);
+
+const companyName = settings.company_name;
+const whatsapp = settings.whatsapp;
+const galleries = activeSorted(entries);
+
+const instagram = settings.instagram || "https://www.instagram.com/goldenhorsebtm/";
+const instagramHandle = settings.instagram_handle || "@goldenhorsebtm";
+
+const pageTitle = `Galeri - ${companyName}`;
+---
+
+<Base title={pageTitle}>
+	<section class="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-amber-900">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center">
+				<h1 class="font-display text-5xl font-bold text-white mb-4 text-balance">{settings.gallery_title}</h1>
+				<p class="text-xl text-gray-300 text-pretty">{settings.gallery_subtitle}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20 bg-white dark:bg-gray-900">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			{
+				galleries.length > 0 ? (
+					<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+						{galleries.map((entry, index) => (
+							<div
+								class:list={[
+									"aspect-square rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700",
+									index === 0 && "col-span-2 row-span-2",
+								]}
+							>
+								<Image
+									image={entry.data.image}
+									alt={entry.data.title}
+									width={index === 0 ? 1200 : 600}
+									height={index === 0 ? 1200 : 600}
+									loading={index === 0 ? "eager" : "lazy"}
+									decoding="async"
+									class="w-full h-full object-cover img-zoom"
+								/>
+							</div>
+						))}
+					</div>
+				) : (
+					<div class="text-center py-16">
+						<p class="text-gray-600 dark:text-gray-400 text-lg">Belum ada foto di galeri</p>
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="py-20 bg-gray-50 dark:bg-gray-800">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-16">
+				<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+					{settings.gallery_instagram_title}
+				</h2>
+				<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty">{settings.gallery_instagram_subtitle}</p>
+			</div>
+
+			<div class="text-center">
+				<a
+					href={instagram}
+					target="_blank"
+					rel="noopener"
+					class="inline-flex items-center space-x-3 bg-amber-500 text-gray-950 px-8 py-4 rounded-full font-semibold text-lg hover:bg-amber-400 transition"
+				>
+					<InstagramIcon class="w-6 h-6" />
+					<span>{instagramHandle}</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20 bg-amber-500">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h2 class="font-display text-4xl font-bold text-gray-950 mb-6 text-balance">Ingin Menciptakan Momen Sendiri?</h2>
+			<p class="text-xl text-amber-950 mb-8 max-w-2xl mx-auto text-pretty">
+				Booking sekarang dan abadikan pengalaman berkuda Anda
+			</p>
+			<a
+				href={waLink(whatsapp, `Halo ${companyName}, saya ingin booking sesi berkuda.`)}
+				target="_blank"
+				rel="noopener"
+				class="inline-flex items-center justify-center gap-2 bg-gray-950 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition"
+			>
+				<WhatsAppIcon class="w-5 h-5" />
+				Booking Sekarang
+			</a>
+		</div>
+	</section>
+</Base>

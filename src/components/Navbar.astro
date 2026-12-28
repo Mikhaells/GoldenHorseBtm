@@ -1,0 +1,200 @@
+---
+import type { MenuItem } from "../lib/content";
+import { defaultMenuItems } from "../lib/content";
+
+interface Props {
+	companyName: string;
+	whatsapp: string;
+	logoUrl?: string | null;
+	items?: MenuItem[];
+	transparent?: boolean;
+	activePath?: string;
+}
+
+const {
+	companyName,
+	whatsapp,
+	logoUrl = null,
+	items = defaultMenuItems,
+	transparent = false,
+	activePath = "/",
+} = Astro.props;
+
+const navItems = items.length > 0 ? items : defaultMenuItems;
+
+const normalize = (value: string) => {
+	const path = String(value || "/").split(/[?#]/)[0];
+	return path.length > 1 ? path.replace(/\/+$/, "") : path;
+};
+const current = normalize(activePath);
+
+const linkBase = "font-medium transition";
+const linkIdle = transparent
+	? "text-white hover:text-amber-300"
+	: "text-gray-700 hover:text-amber-700 dark:text-gray-300 dark:hover:text-amber-400";
+const linkActive = transparent
+	? "text-amber-300 font-semibold"
+	: "text-amber-700 dark:text-amber-400 font-semibold";
+---
+
+<nav
+	id="site-nav"
+	class:list={[
+		"nav-layer fixed w-full z-50 top-0",
+		transparent ? "bg-transparent" : "bg-white shadow-sm dark:bg-gray-900 dark:shadow-black/30",
+	]}
+>
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+		<div class="flex justify-between items-center h-20">
+			<a href="/" class="flex items-center">
+				{
+					logoUrl ? (
+						<img src={logoUrl} alt={companyName} class="h-12 w-auto object-contain" />
+					) : (
+						<span
+							class:list={[
+								"font-display text-2xl font-bold tracking-tight",
+								transparent ? "text-white" : "text-gray-900 dark:text-white",
+							]}
+						>
+							{companyName}
+						</span>
+					)
+				}
+			</a>
+
+			<div class="hidden md:flex items-center space-x-8">
+				{
+					navItems.map((item) => {
+						const isActive = normalize(item.url) === current;
+						return (
+							<a
+								href={item.url}
+								target={item.target || undefined}
+								rel={item.target === "_blank" ? "noopener" : undefined}
+								aria-current={isActive ? "page" : undefined}
+								class:list={[linkBase, isActive ? linkActive : linkIdle]}
+							>
+								{item.label}
+							</a>
+						);
+					})
+				}
+				<a
+					href={`https://wa.me/${whatsapp}`}
+					target="_blank"
+					rel="noopener"
+					class="bg-amber-500 text-gray-950 px-6 py-2 rounded-full font-semibold hover:bg-amber-400 transition"
+				>
+					Booking Sekarang
+				</a>
+
+				<button
+					type="button"
+					data-theme-toggle
+					class:list={[
+						transparent ? "text-white" : "text-gray-700 dark:text-gray-300",
+						"p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition",
+					]}
+					aria-label="Ganti tema"
+				>
+					<svg data-theme-icon="dark" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+						/>
+					</svg>
+					<svg data-theme-icon="light" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+						/>
+					</svg>
+				</button>
+			</div>
+
+			<button
+				type="button"
+				data-nav-toggle
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				aria-label="Buka menu"
+				class:list={[
+					"md:hidden inline-flex items-center justify-center p-2.5 -mr-2 rounded-lg",
+					transparent ? "text-white" : "text-gray-700 dark:text-gray-300",
+					"hover:bg-gray-100 dark:hover:bg-gray-800 transition",
+				]}
+			>
+				<svg data-nav-icon="open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+				</svg>
+				<svg data-nav-icon="close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 dark:bg-gray-900 dark:border-gray-800">
+		<div class="px-4 py-4 space-y-1">
+			{
+				navItems.map((item) => {
+					const isActive = normalize(item.url) === current;
+					return (
+						<a
+							href={item.url}
+							target={item.target || undefined}
+							rel={item.target === "_blank" ? "noopener" : undefined}
+							aria-current={isActive ? "page" : undefined}
+							class:list={[
+								"block py-3 px-2 rounded-lg",
+								isActive
+									? "text-amber-700 dark:text-amber-400 font-semibold"
+									: "text-gray-700 dark:text-gray-300",
+								"hover:bg-gray-50 dark:hover:bg-gray-800 transition",
+							]}
+						>
+							{item.label}
+						</a>
+					);
+				})
+			}
+			<a
+				href={`https://wa.me/${whatsapp}`}
+				target="_blank"
+				rel="noopener"
+				class="block bg-amber-500 text-gray-950 px-6 py-3 rounded-full font-semibold text-center hover:bg-amber-400 transition mt-3"
+			>
+				Booking Sekarang
+			</a>
+			<button
+				type="button"
+				data-theme-toggle
+				class="flex items-center gap-2 py-3 px-2 w-full text-gray-700 dark:text-gray-300"
+				aria-label="Ganti tema"
+			>
+				<svg data-theme-icon="dark" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+					/>
+				</svg>
+				<svg data-theme-icon="light" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+					/>
+				</svg>
+				<span class="text-sm font-medium">Ganti Tema</span>
+			</button>
+		</div>
+	</div>
+</nav>

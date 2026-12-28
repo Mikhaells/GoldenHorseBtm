@@ -1,0 +1,179 @@
+---
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import {
+	getActiveCollection,
+	getSiteSettingsData,
+	type CtaData,
+	type ServiceData,
+} from "../lib/content";
+import { formatServicePrice, stripLeadingSymbols, waLink } from "../lib/format";
+
+const { settings } = await getSiteSettingsData();
+const [servicesResult, ctaResult] = await Promise.all([
+	getActiveCollection<ServiceData>("services"),
+	getActiveCollection<CtaData>("cta_sections"),
+]);
+
+for (const result of [servicesResult, ctaResult]) {
+	if (Astro.cache?.enabled && result.cacheHint) Astro.cache.set(result.cacheHint as never);
+}
+
+const companyName = settings.company_name;
+const whatsapp = settings.whatsapp;
+const services = servicesResult.entries;
+
+const facilityItems = [
+	{
+		title: "Instruktur",
+		description: "Pendampingan profesional",
+		path: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
+	},
+	{
+		title: "Peralatan Safety",
+		description: "Helm dan pelindung",
+		path: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+	},
+	{
+		title: "Foto Dokumentasi",
+		description: "Dokumentasi momen Anda",
+		path: "M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z",
+	},
+	{
+		title: "Kuda Terawat",
+		description: "Kuda sehat dan jinak",
+		path: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z",
+	},
+];
+
+const ctaEntry = ctaResult.entries[2]?.data;
+const cta = {
+	title: ctaEntry?.title || "Masih Punya Pertanyaan?",
+	description: ctaEntry?.description || "Hubungi kami langsung untuk informasi lebih lanjut",
+	buttonText: stripLeadingSymbols(ctaEntry?.button_text) || "Chat WhatsApp Kami",
+	buttonUrl: waLink(whatsapp, `Halo ${companyName}, saya ingin bertanya tentang layanan.`),
+};
+
+const pageTitle = `Layanan - ${companyName}`;
+---
+
+<Base title={pageTitle}>
+	<section class="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-amber-900">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center">
+				<h1 class="font-display text-5xl font-bold text-white mb-4 text-balance">{settings.services_title}</h1>
+				<p class="text-xl text-gray-300 text-pretty">{settings.services_subtitle}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20 bg-white dark:bg-gray-900">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<h2 class="sr-only">Daftar Layanan</h2>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+				{
+					services.map((entry, index) => {
+						const service = entry.data;
+						const numericPrice = Number(service.price ?? 0);
+						return (
+							<div
+								class:list={[
+									"flex flex-col bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition",
+									index === 0 && "border-2 border-amber-500",
+								]}
+							>
+								{service.image && (
+									<div class="h-48 overflow-hidden">
+										<Image
+											image={service.image}
+											alt={service.name}
+											width={600}
+											height={300}
+											loading="lazy"
+											class="w-full h-full object-cover"
+										/>
+									</div>
+								)}
+								<div class="p-8 flex flex-col flex-1">
+									<h3 class="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">{service.name}</h3>
+									<p class="text-gray-600 dark:text-gray-300 mb-6 flex-1">{service.description}</p>
+									<div class="border-t border-gray-200 dark:border-gray-700 pt-6">
+										<p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+											{numericPrice > 0 ? "Harga mulai dari" : "Harga"}
+										</p>
+										<div class="flex items-center justify-between">
+											<span class="text-3xl font-bold text-amber-700 dark:text-amber-400">
+												{formatServicePrice(service.price, service.price_note)}
+											</span>
+										</div>
+										{!numericPrice && (
+											<p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+												Hubungi kami untuk penawaran paket.
+											</p>
+										)}
+									</div>
+									<a
+										href={waLink(whatsapp, `Halo ${companyName}, saya ingin booking ${service.name}.`)}
+										target="_blank"
+										rel="noopener"
+										class="block mt-6 bg-amber-500 text-gray-950 text-center py-3 rounded-full font-semibold hover:bg-amber-400 transition"
+									>
+										Booking Sekarang
+									</a>
+								</div>
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20 bg-gray-50 dark:bg-gray-800">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-16">
+				<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+					{settings.services_facilities_title}
+				</h2>
+				<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty">{settings.services_facilities_subtitle}</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+				{
+					facilityItems.map((item) => (
+						<div class="flex items-center space-x-4 bg-white dark:bg-gray-900 p-6 rounded-xl shadow-sm">
+							<div class="w-12 h-12 bg-amber-100 dark:bg-gray-800 text-amber-700 dark:text-amber-400 rounded-full flex items-center justify-center flex-shrink-0">
+								<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.path} />
+								</svg>
+							</div>
+							<div>
+								<p class="font-semibold text-gray-900 dark:text-white">{item.title}</p>
+								<p class="text-sm text-gray-600 dark:text-gray-300">{item.description}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="py-20 bg-amber-500">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h2 class="font-display text-4xl font-bold text-gray-950 mb-6 text-balance">{cta.title}</h2>
+			<p class="text-xl text-amber-950 mb-8 max-w-2xl mx-auto text-pretty">
+				{cta.description}
+			</p>
+			<a
+				href={cta.buttonUrl}
+				target="_blank"
+				rel="noopener"
+				class="inline-flex items-center justify-center gap-2 bg-gray-950 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition"
+			>
+				<WhatsAppIcon class="w-5 h-5" />
+				{cta.buttonText}
+			</a>
+		</div>
+	</section>
+</Base>
