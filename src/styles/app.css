@@ -22,6 +22,29 @@
 	transform: scale(1.08);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+	html.motion-ready [data-reveal] {
+		opacity: 0;
+		transform: translateY(32px) scale(0.98);
+	}
+	html.motion-ready [data-reveal].is-revealed {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		animation: reveal-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+	}
+}
+
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(32px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.nav-layer,
 	.img-zoom {
@@ -29,5 +52,10 @@
 	}
 	.img-zoom:hover {
 		transform: none;
+	}
+	html.motion-ready [data-reveal] {
+		opacity: 1;
+		transform: none;
+		animation: none;
 	}
 }

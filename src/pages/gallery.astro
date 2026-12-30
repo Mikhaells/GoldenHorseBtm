@@ -28,9 +28,9 @@ const pageTitle = `Galeri - ${companyName}`;
 <Base title={pageTitle}>
 	<section class="pt-32 pb-20 bg-gradient-to-br from-gray-900 via-gray-800 to-amber-900">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center">
-				<h1 class="font-display text-5xl font-bold text-white mb-4 text-balance">{settings.gallery_title}</h1>
-				<p class="text-xl text-gray-300 text-pretty">{settings.gallery_subtitle}</p>
+			<div class="text-center" data-stagger="120">
+				<h1 class="font-display text-5xl font-bold text-white mb-4 text-balance" data-reveal>{settings.gallery_title}</h1>
+				<p class="text-xl text-gray-300 text-pretty" data-reveal>{settings.gallery_subtitle}</p>
 			</div>
 		</div>
 	</section>
@@ -39,9 +39,10 @@ const pageTitle = `Galeri - ${companyName}`;
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			{
 				galleries.length > 0 ? (
-					<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+					<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" data-stagger="120">
 						{galleries.map((entry, index) => (
 							<div
+								data-reveal
 								class:list={[
 									"aspect-square rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-700",
 									index === 0 && "col-span-2 row-span-2",
@@ -54,13 +55,13 @@ const pageTitle = `Galeri - ${companyName}`;
 									height={index === 0 ? 1200 : 600}
 									loading={index === 0 ? "eager" : "lazy"}
 									decoding="async"
-									class="w-full h-full object-cover img-zoom"
+									class="w-full h-full! object-cover img-zoom"
 								/>
 							</div>
 						))}
 					</div>
 				) : (
-					<div class="text-center py-16">
+					<div class="text-center py-16" data-reveal>
 						<p class="text-gray-600 dark:text-gray-400 text-lg">Belum ada foto di galeri</p>
 					</div>
 				)
@@ -70,14 +71,14 @@ const pageTitle = `Galeri - ${companyName}`;
 
 	<section class="py-20 bg-gray-50 dark:bg-gray-800">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-16">
-				<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance">
+			<div class="text-center mb-16" data-stagger="140">
+				<h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-4 text-balance" data-reveal>
 					{settings.gallery_instagram_title}
 				</h2>
-				<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty">{settings.gallery_instagram_subtitle}</p>
+				<p class="text-xl text-gray-600 dark:text-gray-300 text-pretty" data-reveal>{settings.gallery_instagram_subtitle}</p>
 			</div>
 
-			<div class="text-center">
+			<div class="text-center" data-reveal>
 				<a
 					href={instagram}
 					target="_blank"
@@ -92,12 +93,13 @@ const pageTitle = `Galeri - ${companyName}`;
 	</section>
 
 	<section class="py-20 bg-amber-500">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-			<h2 class="font-display text-4xl font-bold text-gray-950 mb-6 text-balance">Ingin Menciptakan Momen Sendiri?</h2>
-			<p class="text-xl text-amber-950 mb-8 max-w-2xl mx-auto text-pretty">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-stagger="120">
+			<h2 class="font-display text-4xl font-bold text-gray-950 mb-6 text-balance" data-reveal>Ingin Menciptakan Momen Sendiri?</h2>
+			<p class="text-xl text-amber-950 mb-8 max-w-2xl mx-auto text-pretty" data-reveal>
 				Booking sekarang dan abadikan pengalaman berkuda Anda
 			</p>
 			<a
+				data-reveal
 				href={waLink(whatsapp, `Halo ${companyName}, saya ingin booking sesi berkuda.`)}
 				target="_blank"
 				rel="noopener"
